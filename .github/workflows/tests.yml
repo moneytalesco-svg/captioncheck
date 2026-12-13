@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Run tests
+        run: python3 tests/test_captioncheck.py
+      - name: Smoke test on the demo clip
+        run: |
+          ./examples/make_demo.sh examples/demo.mp4
+          python3 captioncheck.py examples/demo.mp4
