@@ -61,7 +61,7 @@ Build the demo clip (flat background, two lines of captions sitting too low,
 a quiet tone) and check it:
 
 ```bash
-./examples/make_demo.sh examples/demo.mp4
+bash examples/make_demo.sh examples/demo.mp4
 python3 captioncheck.py examples/demo.mp4
 ```
 
