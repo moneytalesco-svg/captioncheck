@@ -18,5 +18,5 @@ jobs:
         run: python3 tests/test_captioncheck.py
       - name: Smoke test on the demo clip
         run: |
-          ./examples/make_demo.sh examples/demo.mp4
+          bash examples/make_demo.sh examples/demo.mp4
           python3 captioncheck.py examples/demo.mp4
